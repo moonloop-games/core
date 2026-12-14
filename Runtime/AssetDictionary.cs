@@ -105,6 +105,8 @@ namespace Moonloop.Core {
 		/// <returns>The element matching the given guid</returns>
 		public N GetElement<N>(string guid) where N : T
 		{
+			if (string.IsNullOrEmpty(guid)) return null;
+			
 			T element = null;
 			if (elements.TryGetValue(guid, out element))
 				return element as N;
