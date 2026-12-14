@@ -70,15 +70,10 @@ namespace Moonloop.Core {
 			return returnList;
 		}
 
-		public List<N> Values<N>() where N : T
+		public List<T> Values() 
 		{
-			List<N> values = new List<N>();
-			foreach (var element in elements.Values)
-			{
-				if (element is N elementN)
-					values.Add(elementN);
-			}
-			
+			List<T> values = new List<T>();
+			values.AddRange(elements.Values);
 			return values;
 		}
 
@@ -103,13 +98,13 @@ namespace Moonloop.Core {
 		/// </summary>
 		/// <param name="guid">the guid of the element youre looking for.</param>
 		/// <returns>The element matching the given guid</returns>
-		public N GetElement<N>(string guid) where N : T
+		public T GetElement(string guid)
 		{
 			if (string.IsNullOrEmpty(guid)) return null;
 			
 			T element = null;
 			if (elements.TryGetValue(guid, out element))
-				return element as N;
+				return element;
 
 			Debug.LogError("No element was found for guid " + guid);
 			return null;
@@ -120,12 +115,12 @@ namespace Moonloop.Core {
 		/// </summary>
 		/// <param name="guids">List of guids of the elements you want</param>
 		/// <returns></returns>
-		public List<N> GetElements<N>(List<string> guids) where N : T
+		public List<T> GetElements(List<string> guids)
 		{
-			List<N> elements = new List<N>();
+			List<T> elements = new List<T>();
 			foreach (string guid in guids)
 			{
-				N element = GetElement<N>(guid);
+				T element = GetElement(guid);
 				if (element != null)
 					elements.Add(element);
 			}
